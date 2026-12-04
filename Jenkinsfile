@@ -15,7 +15,7 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube') {
-                    sh './mvnw sonar:sonar -Dspring-javaformat.skip=true -Dsonar.projectKey=spring-petclinic -Dsonar.projectName=spring-petclinic -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml'
+                    sh './mvnw org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dspring-javaformat.skip=true -Dsonar.projectKey=spring-petclinic -Dsonar.projectName=spring-petclinic -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml'
                 }
             }
         }
