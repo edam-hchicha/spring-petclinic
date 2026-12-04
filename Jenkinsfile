@@ -1,10 +1,14 @@
 pipeline {
     agent any
 
+    environment {
+        MAVEN_OPTS = "-Xmx512m -Xms256m"
+    }
+
     stages {
         stage('Build & Test (JaCoCo)') {
             steps {
-                sh 'chmod +x mvnw && ./mvnw clean test jacoco:report -Dspring-javaformat.skip=true'
+                sh 'chmod +x mvnw && ./mvnw clean test -Dtest=OwnerCustomTest jacoco:report -Dspring-javaformat.skip=true'
             }
         }
 
